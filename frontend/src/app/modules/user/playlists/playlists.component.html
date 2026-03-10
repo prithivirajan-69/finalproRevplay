@@ -1,0 +1,95 @@
+<section class="ui-page playlists-page">
+  <div class="ui-card create-card">
+    <h2 class="ui-title">My Playlists</h2>
+    <p class="ui-subtitle">Create playlists and manage your songs.</p>
+
+    <div class="ui-form">
+      <div class="ui-field">
+        <label>Playlist Name</label>
+        <input [(ngModel)]="newPlaylist.name" placeholder="Playlist Name" />
+      </div>
+      <div class="ui-field">
+        <label>Description</label>
+        <input [(ngModel)]="newPlaylist.description" placeholder="Description" />
+      </div>
+      <div class="ui-field">
+        <label>Privacy</label>
+        <select [(ngModel)]="newPlaylist.isPublic">
+          <option [ngValue]="false">Private</option>
+          <option [ngValue]="true">Public</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ui-actions">
+      <button (click)="create()" [disabled]="!canCreatePlaylist()">Create Playlist</button>
+    </div>
+  </div>
+
+  <div class="playlists-grid">
+    <div *ngFor="let playlist of playlists" class="ui-card playlist-card">
+      <p class="playlist-title"><strong>{{ playlist.name }}</strong></p>
+      <p class="playlist-description">{{ playlist.description || 'No description' }}</p>
+      <p class="playlist-description">Visibility: {{ playlist.isPublic ? 'Public' : 'Private' }}</p>
+
+      <div class="ui-form">
+        <div class="ui-field">
+          <label>Edit Name</label>
+          <input [(ngModel)]="editDrafts[playlist.id].name" placeholder="Edit name" />
+        </div>
+        <div class="ui-field">
+          <label>Edit Description</label>
+          <input [(ngModel)]="editDrafts[playlist.id].description" placeholder="Edit description" />
+        </div>
+        <div class="ui-field">
+          <label>Edit Privacy</label>
+          <select [(ngModel)]="editDrafts[playlist.id].isPublic">
+            <option [ngValue]="false">Private</option>
+            <option [ngValue]="true">Public</option>
+          </select>
+        </div>
+      </div>
+      <div class="ui-actions action-row">
+        <button (click)="update(playlist.id)">Update</button>
+        <button class="ui-btn-danger" (click)="delete(playlist.id)">Delete</button>
+      </div>
+
+      <p><strong>Songs:</strong> {{ playlist.songIds.length || 0 }}</p>
+      <div class="song-add-row">
+        <select [(ngModel)]="songInput[playlist.id]" [disabled]="availableSongs.length === 0">
+          <option *ngFor="let song of availableSongs" [ngValue]="song.id">
+            {{ song.title }} - {{ song.artist }}
+          </option>
+        </select>
+        <button
+          (click)="addSong(playlist.id)"
+          [disabled]="processingPlaylistIds.has(playlist.id) || availableSongs.length === 0">
+          Add Song
+        </button>
+      </div>
+      <p *ngIf="availableSongs.length === 0" class="empty-note">No songs available.</p>
+
+      <div *ngFor="let songId of playlist.songIds" class="song-row">
+        <span>{{ getSongLabel(songId) }}</span>
+        <button
+          class="ui-btn-secondary"
+          (click)="moveSongUp(playlist.id, songId)"
+          [disabled]="processingPlaylistIds.has(playlist.id)">
+          Up
+        </button>
+        <button
+          class="ui-btn-secondary"
+          (click)="moveSongDown(playlist.id, songId)"
+          [disabled]="processingPlaylistIds.has(playlist.id)">
+          Down
+        </button>
+        <button
+          class="ui-btn-secondary"
+          (click)="removeSong(playlist.id, songId)"
+          [disabled]="processingPlaylistIds.has(playlist.id)">
+          Remove
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

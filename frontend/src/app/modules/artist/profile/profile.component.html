@@ -1,0 +1,53 @@
+<section class="ui-page">
+  <div class="ui-card artist-profile-card">
+    <h2 class="ui-title">Artist Profile</h2>
+    <p class="ui-subtitle">Keep your artist details up to date.</p>
+
+    <div *ngIf="!profileData" class="empty-state">
+      <h3>Loading profile...</h3>
+    </div>
+
+    <div *ngIf="profileData">
+      <div *ngIf="!isEditMode">
+        <div class="info-grid">
+          <p><strong>Name:</strong> {{ profileData.stageName }}</p>
+          <p class="info-full"><strong>Bio:</strong> {{ profileData.bio }}</p>
+          <p class="info-full"><strong>Profile Image URL:</strong> {{ profileData.profileImageUrl || '-' }}</p>
+        </div>
+
+        <div class="ui-actions">
+          <button type="button" (click)="enableEdit()">Edit Profile</button>
+          <button type="button" class="ui-btn-secondary" (click)="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div *ngIf="isEditMode">
+        <form class="ui-form" [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+          <div class="ui-field">
+            <label>Artist Name:</label>
+            <input type="text" formControlName="stageName" />
+          </div>
+
+          <div class="ui-field">
+            <label>Bio:</label>
+            <textarea formControlName="bio"></textarea>
+          </div>
+
+          <div class="ui-field">
+            <label>Profile Image URL:</label>
+            <input type="text" formControlName="profileImageUrl" />
+          </div>
+
+          <div class="ui-actions">
+            <button type="submit">Update</button>
+            <button type="button" class="ui-btn-secondary" (click)="cancelEdit()">Cancel</button>
+            <button type="button" class="ui-btn-secondary" (click)="logout()">Logout</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <hr />
+    <a class="ui-link" routerLink="/artist">Back to Dashboard</a>
+  </div>
+</section>

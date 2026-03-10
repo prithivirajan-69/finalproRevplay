@@ -1,0 +1,27 @@
+<section class="ui-page">
+  <div class="ui-card ui-auth-card">
+    <h2 class="ui-title">Artist Registration</h2>
+    <p class="ui-subtitle">Create your artist account details.</p>
+
+    <form class="ui-form" [formGroup]="registerForm" (ngSubmit)="register()">
+      <div class="ui-field">
+        <label>Name:</label>
+        <input type="text" formControlName="stageName" />
+      </div>
+
+      <div class="ui-field">
+        <label>Bio:</label>
+        <textarea formControlName="bio"></textarea>
+      </div>
+
+      <div class="ui-field">
+        <label>Profile Image URL:</label>
+        <input type="text" formControlName="profileImageUrl" />
+      </div>
+
+      <div class="ui-actions">
+        <button type="submit">Register</button>
+      </div>
+    </form>
+  </div>
+</section>
